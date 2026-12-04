@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Overview · BankU PG</title>
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261204c">
+</head>
+<body class="dash-body">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <div class="dash-shell" data-workspace-app>
+    <aside class="dash-sidebar" aria-label="Workspace sidebar">
+      <div>
+        <a class="dash-logo-card" href="index.html" aria-label="BankU PG Home">
+          <img src="assets/img/logo.png" alt="BankU PG" style="height:36px;width:auto;object-fit:contain;">
+        </a>
+
+        <nav class="dash-nav" aria-label="Dashboard sections">
+          <button type="button" class="dash-nav-btn is-active" data-dash-tab="overview">
+            <span aria-hidden="true">&#8862;</span><span>Overview</span>
+          </button>
+          <button type="button" class="dash-nav-btn" data-dash-tab="payouts">
+            <span aria-hidden="true">&#10148;</span><span>Payouts</span>
+          </button>
+          <button type="button" class="dash-nav-btn" data-dash-tab="activity">
+            <span aria-hidden="true">&#8767;</span><span>Activity</span>
+          </button>
+          <button type="button" class="dash-nav-btn" data-dash-tab="qr">
+            <span aria-hidden="true">&#9638;</span><span>QR Generate</span>
+          </button>
+          <button type="button" class="dash-nav-btn" data-dash-tab="connect">
+            <span aria-hidden="true">&#9881;</span><span>Connect</span>
+          </button>
+          <button type="button" class="dash-nav-btn" data-dash-tab="guides">
+            <span aria-hidden="true">&#9782;</span><span>API guides</span>
+          </button>
+          <button type="button" class="dash-nav-btn" data-dash-tab="account">
+            <span aria-hidden="true">&#9787;</span><span>Account</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="dash-sidebar-bottom">
+        <button type="button" class="dash-nav-btn" data-dash-tab="help">
+          <span aria-hidden="true">&#63;</span><span>Help &amp; support</span>
+        </button>
+        <button type="button" class="dash-nav-btn" data-ws-signout>
+          <span aria-hidden="true">&#8618;</span><span>Sign out</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="dash-main-wrap">
+      <header class="dash-topbar">
+        <div class="dash-topbar-tabs" data-topbar-tabs>
+          <button type="button" class="dash-subtab-btn is-active">Overview</button>
+        </div>
+
+        <div class="dash-user-pill">
+          <span class="dash-avatar" data-ws-avatar>M</span>
+          <div>
+            <div class="dash-user-name" data-ws-company>Melroy Ventures Private Limited</div>
+            <div class="dash-user-mid" data-ws-mid-label>MID044912518386</div>
+          </div>
+          <span aria-hidden="true" style="color:var(--text-muted);font-size:12px;">&#8964;</span>
+        </div>
+      </header>
+
+      <main id="main-content" class="dash-content">
+        <!-- 1. OVERVIEW VIEW -->
+        <section class="dash-view is-active" data-dash-view="overview">
+          <div class="dash-top-grid">
+            <div class="dash-hero-card panel-dark--arc-tr">
+              <div class="dash-hero-head">
+                <div>
+                  <div class="dash-hero-eyebrow">YOUR BUSINESS,</div>
+                  <div class="dash-hero-company" data-ws-company-hero>Melroy Ventures Private Limited</div>
+                </div>
+                <span class="dash-live-pill"><span class="dash-live-dot"></span>LIVE</span>
+              </div>
+
+              <div style="position:relative;z-index:1;">
+                <div class="dash-bal-label">Available wallet balance</div>
+                <div class="dash-bal-value" data-stat-balance>&#8377;0.00</div>
+              </div>
+
+              <div class="dash-sub-metrics">
+                <div>
+                  <div class="dash-sub-label"><span class="dot-orange"></span>Collection</div>
+                  <div class="dash-sub-value" data-stat-collections>&#8377;0.00</div>
+                </div>
+                <div>
+                  <div class="dash-sub-label"><span class="dot-purple"></span>Rolling Reserves</div>
+                  <div class="dash-sub-value" data-stat-reserves>&#8377;0.00</div>
+                </div>
+              </div>
+
+              <div class="dash-hero-footer">
+                <div>
+                  <span style="color:rgba(255,255,255,0.72);">Settlement cycle</span>
+                  <strong data-settlement-cycle style="margin-left:8px;">T+1</strong>
+                  <button type="button" class="dash-cycle-btn" data-cycle-change>Change</button>
+                </div>
+                <button type="button" class="dash-view-tx-btn" data-dash-goto="activity">View transactions &#8594;</button>
+              </div>
+            </div>
+
+            <div class="dash-qa-card">
+              <h2 class="dash-qa-title">Quick actions</h2>
+              <div class="dash-qa-list">
+                <button type="button" class="dash-qa-item dash-qa-item--primary" data-dash-goto="payouts" data-goto-sub="send">
+                  <span class="dash-qa-left">
+                    <span class="dash-qa-icon" aria-hidden="true">&#8599;</span>
+                    <span>
+                      <div class="dash-qa-name">Send money</div>
+                      <div class="dash-qa-sub">Start a bank payout</div>
+                    </span>
+                  </span>
+                  <span class="dash-qa-arrow" aria-hidden="true">&#8594;</span>
+                </button>
+
+                <button type="button" class="dash-qa-item" data-dash-goto="payouts" data-goto-sub="add-ben">
+                  <span class="dash-qa-left">
+                    <span class="dash-qa-icon" aria-hidden="true">+</span>
+                    <span>
+                      <div class="dash-qa-name">Add beneficiary</div>
+                      <div class="dash-qa-sub">Verify a bank account</div>
+                    </span>
+                  </span>
+                  <span class="dash-qa-arrow" aria-hidden="true">&#8594;</span>
+                </button>
+
+                <button type="button" class="dash-qa-item" data-dash-goto="connect" data-goto-sub="credentials">
+                  <span class="dash-qa-left">
+                    <span class="dash-qa-icon" aria-hidden="true">&#9919;</span>
+                    <span>
+                      <div class="dash-qa-name">API credentials</div>
+                      <div class="dash-qa-sub">Manage production access</div>
+                    </span>
+                  </span>
+                  <span class="dash-qa-arrow" aria-hidden="true">&#8594;</span>
+                </button>
+
+                <button type="button" class="dash-qa-item" data-dash-goto="guides">
+                  <span class="dash-qa-left">
+                    <span class="dash-qa-icon" aria-hidden="true">&lt;/&gt;</span>
+                    <span>
+                      <div class="dash-qa-name">Read API docs</div>
+                      <div class="dash-qa-sub">Explore integration guides</div>
+                    </span>
+                  </span>
+                  <span class="dash-qa-arrow" aria-hidden="true">&#8594;</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="dash-period-row">
+            <label for="dash-period">Period</label>
+            <select id="dash-period" class="dash-period-select" data-dash-period>
+              <option value="today">Today</option>
+              <option value="7d">Last 7 days</option>
+              <option value="30d">This month</option>
+            </select>
+          </div>
+
+          <div class="dash-metrics-grid">
+            <div class="dash-metric-card dash-metric-card--1">
+              <div class="dash-metric-top"><span class="dash-metric-icon">&#8595;</span><span class="dash-metric-num">01</span></div>
+              <div><div class="dash-metric-label">Success Collection</div><div class="dash-metric-val" data-metric-success-col>&#8377;0.00</div></div>
+            </div>
+            <div class="dash-metric-card dash-metric-card--2">
+              <div class="dash-metric-top"><span class="dash-metric-icon">&#8962;</span><span class="dash-metric-num">02</span></div>
+              <div><div class="dash-metric-label">Received Settlement</div><div class="dash-metric-val" data-metric-settled>&#8377;0.00</div></div>
+            </div>
+            <div class="dash-metric-card dash-metric-card--3">
+              <div class="dash-metric-top"><span class="dash-metric-icon">&#9201;</span><span class="dash-metric-num">03</span></div>
+              <div><div class="dash-metric-label">Unsettled Amount</div><div class="dash-metric-val" data-metric-unsettled>&#8377;0.00</div></div>
+            </div>
+            <div class="dash-metric-card dash-metric-card--4">
+              <div class="dash-metric-top"><span class="dash-metric-icon">&#10148;</span><span class="dash-metric-num">04</span></div>
+              <div><div class="dash-metric-label">Success Payouts</div><div class="dash-metric-val" data-stat-payouts>&#8377;0.00</div></div>
+            </div>
+            <div class="dash-metric-card dash-metric-card--5">
+              <div class="dash-metric-top"><span class="dash-metric-icon">&#215;</span><span class="dash-metric-num">05</span></div>
+              <div><div class="dash-metric-label">Total Failed collection</div><div class="dash-metric-val">&#8377;0.00</div></div>
+            </div>
+            <div class="dash-metric-card dash-metric-card--6">
+              <div class="dash-metric-top"><span class="dash-metric-icon">&#8634;</span><span class="dash-metric-num">06</span></div>
+              <div><div class="dash-metric-label">Chargeback</div><div class="dash-metric-val">&#8377;0.00</div></div>
+            </div>
+            <div class="dash-metric-card dash-metric-card--7">
+              <div class="dash-metric-top"><span class="dash-metric-icon">&#10003;</span><span class="dash-metric-num">07</span></div>
+              <div><div class="dash-metric-label">Collection Success rate</div><div class="dash-metric-val" data-metric-col-rate>&#8212;</div></div>
+            </div>
+            <div class="dash-metric-card dash-metric-card--8">
+              <div class="dash-metric-top"><span class="dash-metric-icon">&#10003;</span><span class="dash-metric-num">08</span></div>
+              <div><div class="dash-metric-label">Payouts success rate</div><div class="dash-metric-val" data-metric-pay-rate>&#8212;</div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. PAYOUTS VIEW -->
+        <section class="dash-view" data-dash-view="payouts">
+          <div class="dash-subview is-active" data-subview="payouts:send">
+            <div class="payout-center-card">
+              <div id="payout-status" class="form-status-banner" role="status"></div>
+              <form id="ws-payout-form" novalidate>
+                <div class="field-group">
+                  <label class="field-label" for="po-ben">Select beneficiary</label>
+                  <select class="field-select" id="po-ben" required>
+                    <option value="">Select beneficiary</option>
+                  </select>
+                </div>
+                <div class="form-grid-2">
+                  <div class="field-group">
+                    <label class="field-label" for="po-amount">Amount in INR</label>
+                    <input class="field-input" id="po-amount" type="number" min="1" step="0.01" placeholder="&#8377; 0.00" required>
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="po-mode">Transfer mode</label>
+                    <select class="field-select" id="po-mode">
+                      <option value="NEFT">NEFT</option>
+                      <option value="IMPS">IMPS</option>
+                      <option value="RTGS">RTGS</option>
+                      <option value="USDT">USDT</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="payout-wallet-strip">
+                  <span>Available wallet <strong data-stat-balance-inline>&#8377;0.00</strong></span>
+                  <span>Per-transfer limit <strong>&#8377;200,000.00</strong></span>
+                </div>
+                <button type="submit" class="btn-blue-full">Review payout request &#8594;</button>
+                <button type="button" class="btn-soft-full" data-switch-sub="payouts:add-ben">Add a verified beneficiary &#8594;</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="dash-subview" data-subview="payouts:beneficiaries">
+            <div class="ws-card">
+              <h2 class="ws-card-title">Verified Beneficiaries</h2>
+              <div class="ws-table-wrap">
+                <table class="ws-table">
+                  <thead><tr><th>Name</th><th>Bank</th><th>Account Number</th><th>IFSC</th><th>Status</th></tr></thead>
+                  <tbody data-ben-tbody></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="dash-subview" data-subview="payouts:add-ben">
+            <div class="payout-center-card">
+              <h2 class="ws-card-title">Add a verified beneficiary</h2>
+              <form id="ws-ben-form" novalidate>
+                <div class="form-grid-2">
+                  <div class="field-group">
+                    <label class="field-label" for="ben-name">Beneficiary Name</label>
+                    <input class="field-input" id="ben-name" type="text" placeholder="e.g. Acme Vendor Pvt Ltd" required>
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="ben-bank">Bank Name</label>
+                    <input class="field-input" id="ben-bank" type="text" placeholder="e.g. HDFC Bank" required>
+                  </div>
+                </div>
+                <div class="form-grid-2">
+                  <div class="field-group">
+                    <label class="field-label" for="ben-acct">Account Number</label>
+                    <input class="field-input" id="ben-acct" type="text" placeholder="Account number" required>
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="ben-ifsc">IFSC Code</label>
+                    <input class="field-input" id="ben-ifsc" type="text" maxlength="11" placeholder="HDFC0001234" required>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Verify &amp; Save Beneficiary &#8594;</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. ACTIVITY VIEW -->
+        <section class="dash-view" data-dash-view="activity">
+          <div class="ws-card">
+            <div class="activity-filter-bar">
+              <div class="activity-search">
+                <input class="field-input" id="act-search" type="search" placeholder="Order, UTR, gateway ID, payer name, VPA or mobile">
+              </div>
+              <div>
+                <select class="field-select" id="act-status">
+                  <option value="all">All statuses</option>
+                  <option value="Confirmed">Confirmed</option>
+                  <option value="Processed">Processed</option>
+                </select>
+              </div>
+              <div class="activity-date-group">
+                <label for="act-from">From</label>
+                <input class="field-input" id="act-from" type="date">
+              </div>
+              <div class="activity-date-group">
+                <label for="act-to">To</label>
+                <input class="field-input" id="act-to" type="date">
+              </div>
+              <button type="button" class="btn-filter-soft" id="act-filter-btn">Filter</button>
+              <button type="button" class="btn btn-burnt" id="act-csv-btn">Download CSV &#8595;</button>
+            </div>
+
+            <div class="ws-table-wrap">
+              <table class="ws-table">
+                <thead>
+                  <tr>
+                    <th>DATE</th>
+                    <th>ORDER ID</th>
+                    <th>UTR</th>
+                    <th>TXN ID</th>
+                    <th>AMOUNT</th>
+                    <th>SURCHARGE</th>
+                    <th>ROLLING RESERVE</th>
+                    <th>SETTLEMENT</th>
+                    <th>PAYER DETAILS</th>
+                  </tr>
+                </thead>
+                <tbody data-ws-tx-body></tbody>
+              </table>
+            </div>
+
+            <div class="activity-pagination">
+              <span data-act-count>1-1 of 1 records</span>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span>&#8592; Previous</span>
+                <span class="page-pill">1</span>
+                <span>Next &#8594;</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. QR GENERATE VIEW -->
+        <section class="dash-view" data-dash-view="qr">
+          <div class="qr-grid">
+            <div class="ws-card">
+              <h2 class="ws-card-title">Create payment QR</h2>
+              <form id="ws-qr-form" novalidate>
+                <div class="form-grid-2">
+                  <div class="field-group">
+                    <label class="field-label" for="qr-amount">Amount (&#8377;)</label>
+                    <input class="field-input" id="qr-amount" type="number" min="1" step="0.01" value="500.00" required>
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="qr-expiry">Expires in</label>
+                    <select class="field-select" id="qr-expiry">
+                      <option value="10 minutes">10 minutes</option>
+                      <option value="30 minutes">30 minutes</option>
+                      <option value="1 hour">1 hour</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="qr-name">Customer full name</label>
+                  <input class="field-input" id="qr-name" type="text" placeholder="Optional">
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="qr-mobile">Customer mobile</label>
+                  <input class="field-input" id="qr-mobile" type="tel" placeholder="Optional">
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="qr-email">Customer email</label>
+                  <input class="field-input" id="qr-email" type="email" placeholder="Optional">
+                </div>
+                <button type="submit" class="btn btn-burnt" style="width:100%;">Generate QR</button>
+              </form>
+            </div>
+
+            <div class="ws-card">
+              <h2 class="ws-card-title">Payment QR</h2>
+              <div class="qr-preview-empty" data-qr-empty>
+                Enter the payment details to generate a QR.
+              </div>
+              <div data-qr-result style="display:none;text-align:center;">
+                <svg width="168" height="168" viewBox="0 0 168 168" style="margin:0 auto 12px;border:1px solid var(--border);border-radius:10px;padding:8px;background:#fff;" aria-label="Generated UPI QR">
+                  <rect x="12" y="12" width="42" height="42" fill="none" stroke="#32135f" stroke-width="6"/>
+                  <rect x="24" y="24" width="18" height="18" fill="#32135f"/>
+                  <rect x="114" y="12" width="42" height="42" fill="none" stroke="#32135f" stroke-width="6"/>
+                  <rect x="126" y="24" width="18" height="18" fill="#32135f"/>
+                  <rect x="12" y="114" width="42" height="42" fill="none" stroke="#32135f" stroke-width="6"/>
+                  <rect x="24" y="126" width="18" height="18" fill="#32135f"/>
+                  <rect x="68" y="22" width="12" height="12" fill="#32135f"/><rect x="86" y="22" width="14" height="14" fill="#f47721"/>
+                  <rect x="68" y="48" width="24" height="12" fill="#32135f"/><rect x="74" y="74" width="20" height="20" fill="#f47721"/>
+                  <rect x="108" y="72" width="16" height="16" fill="#32135f"/><rect x="134" y="72" width="14" height="28" fill="#32135f"/>
+                  <rect x="68" y="108" width="18" height="14" fill="#32135f"/><rect x="102" y="114" width="24" height="18" fill="#32135f"/>
+                  <rect x="132" y="132" width="18" height="18" fill="#f47721"/>
+                </svg>
+                <div style="font-weight:700;color:var(--purple-900);margin-bottom:4px;" data-qr-amount-label>&#8377;500.00</div>
+                <div class="ws-sub" data-qr-order-label style="margin-bottom:12px;"></div>
+                <button type="button" class="btn btn-primary" data-qr-simulate>Simulate Customer Payment &#10003;</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. CONNECT VIEW -->
+        <section class="dash-view" data-dash-view="connect">
+          <div class="dash-subview is-active" data-subview="connect:credentials">
+            <div class="connect-grid">
+              <div>
+                <button type="button" class="connect-step-btn is-active" data-switch-sub="connect:credentials">
+                  <span class="connect-step-num">01</span>
+                  <div><div class="dash-qa-name">Credentials</div><div class="dash-qa-sub">Authenticate your requests</div></div>
+                </button>
+                <button type="button" class="connect-step-btn" data-switch-sub="connect:ips">
+                  <span class="connect-step-num">02</span>
+                  <div><div class="dash-qa-name">Server access</div><div class="dash-qa-sub">Allow trusted IP addresses</div></div>
+                </button>
+                <button type="button" class="connect-step-btn" data-switch-sub="connect:callbacks">
+                  <span class="connect-step-num">03</span>
+                  <div><div class="dash-qa-name">Callbacks</div><div class="dash-qa-sub">Receive payment updates</div></div>
+                </button>
+              </div>
+
+              <div class="ws-card">
+                <span class="eyebrow">PRODUCTION CREDENTIAL</span>
+                <h2 class="ws-card-title">Create credentials</h2>
+                <p class="ws-sub" style="margin-bottom:14px;">Client ID and Encrypted Key stay the same. Create Key updates only the Secret Key and removes old credential entries.</p>
+                <div id="connect-key-status" class="form-status-banner" role="status"></div>
+                <form id="ws-create-key-form" novalidate>
+                  <div class="field-group">
+                    <label class="field-label" for="conn-pw">Current password</label>
+                    <input class="field-input" id="conn-pw" type="password" required>
+                  </div>
+                  <button type="submit" class="btn btn-burnt" style="width:100%;">Create Key</button>
+                </form>
+              </div>
+
+              <div class="connect-endpoint-card">
+                <span class="eyebrow" style="color:var(--peach-accent);">BASE URL</span>
+                <h2 style="color:#fff;font-size:18px;">Your integration endpoint</h2>
+                <div class="connect-endpoint-box">https://bankupg.com/api/v1</div>
+                <p style="font-size:12px;color:var(--text-light-muted);">Use Client ID, Encrypted Key and Secret Key headers with every request.</p>
+              </div>
+            </div>
+
+            <div class="ws-card">
+              <span class="eyebrow">CREDENTIALS</span>
+              <h2 class="ws-card-title">Your API credentials</h2>
+              <div data-creds-empty style="text-align:center;color:var(--text-muted);padding:18px 0;">No credentials yet. Click Create Key above.</div>
+              <div data-creds-list style="display:none;"></div>
+            </div>
+          </div>
+
+          <div class="dash-subview" data-subview="connect:ips">
+            <div class="ws-card" style="max-width:620px;">
+              <h2 class="ws-card-title">Allowed IPs</h2>
+              <form id="ws-ip-form" style="display:flex;gap:10px;margin-bottom:14px;">
+                <input class="field-input" id="conn-ip" type="text" placeholder="e.g. 203.0.113.45" required>
+                <button type="submit" class="btn btn-burnt">Add IP</button>
+              </form>
+              <ul data-ip-list style="font-size:13px;color:var(--purple-900);"></ul>
+            </div>
+          </div>
+
+          <div class="dash-subview" data-subview="connect:callbacks">
+            <div class="ws-card" style="max-width:620px;">
+              <h2 class="ws-card-title">Callbacks &amp; Webhooks</h2>
+              <form id="ws-cb-form">
+                <div class="field-group">
+                  <label class="field-label" for="conn-cb-url">Webhook URL</label>
+                  <input class="field-input" id="conn-cb-url" type="url" placeholder="https://merchant.com/webhooks/banku" required>
+                </div>
+                <button type="submit" class="btn btn-burnt">Save Callback URL</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. API GUIDES VIEW -->
+        <section class="dash-view" data-dash-view="guides">
+          <div class="guides-grid">
+            <div class="ws-card">
+              <div style="font-weight:700;font-size:12px;margin-bottom:8px;color:var(--purple-900);">Find a chapter</div>
+              <input class="field-input" id="guide-search" type="search" placeholder="Fields, retries, callbacks..." style="margin-bottom:12px;">
+              <div data-guide-chapters>
+                <button type="button" class="chapter-btn" data-chapter="01">01 Access &amp; authentication</button>
+                <button type="button" class="chapter-btn" data-chapter="02">02 Input contract</button>
+                <button type="button" class="chapter-btn" data-chapter="03">03 Create an intent</button>
+                <button type="button" class="chapter-btn" data-chapter="04">04 Present payment links</button>
+                <button type="button" class="chapter-btn" data-chapter="05">05 Read payment status</button>
+                <button type="button" class="chapter-btn" data-chapter="06">06 Receive events</button>
+                <button type="button" class="chapter-btn" data-chapter="07">07 Verify client signatures</button>
+                <button type="button" class="chapter-btn is-active" data-chapter="08">08 Errors &amp; recovery</button>
+              </div>
+            </div>
+
+            <div class="ws-card">
+              <div class="guide-code-block" data-guide-code>{
+  "error": {
+    "code": "duplicate_order_id",
+    "message": "order_id already exists"
+  },
+  "request_id": "req_0123456789abcdef"
+}</div>
+              <p class="ws-sub" style="margin-bottom:14px;">Use <span class="code-chip">error.code</span> for branching and <span class="code-chip">request_id</span> for support correlation.</p>
+              <div class="ws-table-wrap">
+                <table class="ws-table">
+                  <thead><tr><th>HTTP</th><th>MACHINE CODE</th><th>RECOVERY</th></tr></thead>
+                  <tbody>
+                    <tr><td>400</td><td><span class="code-chip">bad_request</span></td><td>Correct JSON shape, field format or route specific input. Do not retry unchanged.</td></tr>
+                    <tr><td>401</td><td><span class="code-chip">authentication_required</span></td><td>Supply all three authentication headers.</td></tr>
+                    <tr><td>401</td><td><span class="code-chip">invalid_api_key</span></td><td>Check the complete active credential set. Never guess keys or repeatedly retry a revoked key.</td></tr>
+                    <tr><td>403</td><td><span class="code-chip">account_inactive</span></td><td>Resolve account activation or administrator approval.</td></tr>
+                    <tr><td>403</td><td><span class="code-chip">ip_not_allowed</span></td><td>Check the explicit IP-access policy and your backend's outbound source IP.</td></tr>
+                    <tr><td>404</td><td><span class="code-chip">not_found</span></td><td>Confirm the original reference and credential account.</td></tr>
+                    <tr><td>409</td><td><span class="code-chip">duplicate_order_id</span></td><td>Retrieve the existing account-owned order; a create retry does not replay the previous result.</td></tr>
+                    <tr><td>415</td><td><span class="code-chip">unsupported_media_type</span></td><td>Send Content-Type: application/json.</td></tr>
+                    <tr><td>422</td><td><span class="code-chip">collection_limit_exceeded</span></td><td>Review merchant collection rules; route maximums do not override account limits.</td></tr>
+                    <tr><td>429</td><td><span class="code-chip">rate_limit_exceeded</span></td><td>Respect the Retry-After header and reduce concurrency.</td></tr>
+                    <tr><td>503</td><td><span class="code-chip">gateway_unavailable</span></td><td>No usable route is available. Ask your administrator to review configuration.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. ACCOUNT VIEW -->
+        <section class="dash-view" data-dash-view="account">
+          <div class="dash-subview is-active" data-subview="account:profile">
+            <div class="account-profile-grid">
+              <div class="ws-card">
+                <span class="eyebrow">YOUR BANKU PG ACCOUNT</span>
+                <div class="account-badge-tile" data-ws-avatar-lg>M</div>
+                <div style="font-size:18px;font-weight:700;color:var(--purple-900);" data-ws-fullname>-</div>
+                <div class="ws-sub" data-ws-company-acc>-</div>
+                <span class="account-active-pill">&#9679; ACTIVE</span>
+                <div class="ws-stat-label">MERCHANT ID</div>
+                <strong style="font-size:13px;color:var(--purple-900);" data-ws-mid>MID044912518386</strong>
+              </div>
+
+              <div class="ws-card">
+                <span class="eyebrow">ACCOUNT DETAILS</span>
+                <h2 class="ws-card-title">Business profile</h2>
+                <p class="ws-sub" style="margin-bottom:18px;">This information is managed by your BankU PG administrator.</p>
+                <div class="step-summary-grid">
+                  <div class="step-summary-item"><span>NAME</span><strong data-ws-fullname>-</strong></div>
+                  <div class="step-summary-item"><span>MOBILE</span><strong data-ws-mobile>-</strong></div>
+                  <div class="step-summary-item"><span>EMAIL</span><strong data-ws-user-email>-</strong></div>
+                  <div class="step-summary-item"><span>COMPANY NAME</span><strong data-ws-company-acc>-</strong></div>
+                  <div class="step-summary-item"><span>ADDRESS</span><strong data-ws-address>-</strong></div>
+                  <div class="step-summary-item"><span>SETTLEMENT CYCLE</span><strong style="color:var(--success);">T+1</strong></div>
+                  <div class="step-summary-item"><span>WEBSITE</span><strong data-ws-website>Not provided</strong></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="dash-subview" data-subview="account:password">
+            <div class="ws-card">
+              <div class="form-grid-2" style="align-items:center;">
+                <div>
+                  <span class="eyebrow">ACCOUNT SECURITY</span>
+                  <h2 class="ws-card-title" style="font-size:22px;">Change password</h2>
+                  <p class="ws-sub">Verify your current password before choosing a new one. Other signed-in sessions will be logged out after the change.</p>
+                  <div class="rule-pill-row">
+                    <span class="rule-pill">Minimum 12 characters</span>
+                    <span class="rule-pill">Use at least 3 character types</span>
+                    <span class="rule-pill">Do not reuse your current password</span>
+                  </div>
+                </div>
+
+                <div>
+                  <div id="acc-pw-status" class="form-status-banner" role="status"></div>
+                  <form id="ws-change-pw-form" novalidate>
+                    <div class="field-group">
+                      <label class="field-label" for="acc-cur-pw">Current password</label>
+                      <input class="field-input" id="acc-cur-pw" type="password" required>
+                    </div>
+                    <div class="form-grid-2">
+                      <div class="field-group">
+                        <label class="field-label" for="acc-new-pw">New password</label>
+                        <input class="field-input" id="acc-new-pw" type="password" required>
+                      </div>
+                      <div class="field-group">
+                        <label class="field-label" for="acc-conf-pw">Confirm new password</label>
+                        <input class="field-input" id="acc-conf-pw" type="password" required>
+                      </div>
+                    </div>
+                    <button type="submit" class="btn btn-burnt" style="width:100%;">Change Password</button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="dash-subview" data-subview="account:pricing">
+            <div class="pricing-stack">
+              <div class="ws-card">
+                <h2 class="ws-card-title">Collection</h2>
+                <table class="ws-table"><thead><tr><th>AMOUNT RANGE</th><th>CALCULATION</th><th>CHARGE</th><th>ROLLING RESERVE</th></tr></thead><tbody><tr><td>&#8377;300.00 &#8211; &#8377;5,000.00</td><td>Fixed</td><td>&#8377;3.50</td><td>0%</td></tr></tbody></table>
+              </div>
+              <div class="ws-card">
+                <h2 class="ws-card-title">Payout NEFT</h2>
+                <table class="ws-table"><thead><tr><th>AMOUNT RANGE</th><th>CALCULATION</th><th>CHARGE</th></tr></thead><tbody><tr><td>&#8377;100.00 &#8211; &#8377;200,000.00</td><td>Percentage</td><td>1.0%</td></tr></tbody></table>
+              </div>
+              <div class="ws-card">
+                <h2 class="ws-card-title">Payout IMPS</h2>
+                <table class="ws-table"><thead><tr><th>AMOUNT RANGE</th><th>CALCULATION</th><th>CHARGE</th></tr></thead><tbody><tr><td>&#8377;100.00 &#8211; &#8377;25,000.00</td><td>Percentage</td><td>1.5%</td></tr></tbody></table>
+              </div>
+              <div class="ws-card">
+                <h2 class="ws-card-title">Payout USDT</h2>
+                <table class="ws-table"><thead><tr><th>AMOUNT RANGE</th><th>CALCULATION</th><th>CHARGE</th></tr></thead><tbody><tr><td>&#8377;1,000.00 &#8211; &#8377;200,000.00</td><td>Percentage</td><td>1.5%</td></tr></tbody></table>
+              </div>
+            </div>
+          </div>
+
+          <div class="dash-subview" data-subview="account:legal">
+            <div class="ws-card">
+              <h2 class="ws-card-title" style="font-size:18px;margin-bottom:16px;">Legal info</h2>
+              <div class="legal-grid">
+                <a class="legal-link-item" href="legal.html?doc=terms">Terms &amp; conditions &#8599;</a>
+                <a class="legal-link-item" href="legal.html?doc=privacy">Privacy policy &#8599;</a>
+                <a class="legal-link-item" href="legal.html?doc=refunds">Refund policy &#8599;</a>
+                <a class="legal-link-item" href="legal.html?doc=restricted">Acceptable use policy &#8599;</a>
+                <a class="legal-link-item" href="legal.html?doc=kyc-aml">KYC &amp; AML policy &#8599;</a>
+                <a class="legal-link-item" href="legal.html?doc=grievance">Grievance policy &#8599;</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. HELP VIEW -->
+        <section class="dash-view" data-dash-view="help">
+          <div class="ws-card" style="max-width:560px;">
+            <h2 class="ws-card-title">Help &amp; Support</h2>
+            <p class="ws-sub" style="margin-bottom:14px;">Reach our merchant support desk for onboarding, settlements, or API assistance.</p>
+            <a class="btn btn-primary" href="mailto:info@bankupg.com">Contact info@bankupg.com &#8599;</a>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="assets/js/app.js?v=20261204b"></script>
+</body>
+</html>

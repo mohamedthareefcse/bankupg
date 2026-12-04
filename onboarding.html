@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Your Merchant Account · Indian</title>
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261204d">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header site-header--flat">
+    <div class="header-inner">
+      <a class="brand-link" href="index.html" aria-label="BankU PG Home">
+        <img class="brand-logo" src="assets/img/logo.png" alt="BankU PG">
+      </a>
+
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a href="index.html#platform">Products</a>
+        <a href="index.html#developers">Developers</a>
+        <a href="merchant-onboarding.html">Resources</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-signin" href="signin.html">Sign in</a>
+        <a class="btn btn-primary" href="onboarding.html">SignUP &#8599;</a>
+      </div>
+
+      <button type="button" class="menu-toggle" data-public-menu aria-expanded="false" aria-controls="public-navigation">Menu</button>
+
+      <nav id="public-navigation" class="mobile-menu" aria-label="Mobile navigation">
+        <a href="index.html#platform">Products</a>
+        <a href="index.html#developers">Developers</a>
+        <a href="merchant-onboarding.html">Resources</a>
+        <a href="signin.html">Sign in</a>
+        <a class="btn btn-primary" href="onboarding.html">SignUP &#8599;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="auth-page-main">
+    <div class="onboarding-shell" data-onboarding-stepper>
+      <aside class="panel-dark panel-dark--arc-bottom onboarding-side" aria-label="Onboarding steps">
+        <div>
+          <span class="eyebrow">MERCHANT ONBOARDING</span>
+          <h1 class="onboarding-side-title">Three steps.<br>One new beginning.</h1>
+
+          <ol class="stepper-list">
+            <li class="stepper-item is-active" data-step-indicator="1">
+              <span class="stepper-num">01</span>
+              <div>
+                <div class="stepper-title">Your account</div>
+                <div class="stepper-desc">Your contact details &amp; security</div>
+              </div>
+            </li>
+            <li class="stepper-item" data-step-indicator="2">
+              <span class="stepper-num">02</span>
+              <div>
+                <div class="stepper-title">Your business</div>
+                <div class="stepper-desc">Business profile &amp; address</div>
+              </div>
+            </li>
+            <li class="stepper-item" data-step-indicator="3">
+              <span class="stepper-num">03</span>
+              <div>
+                <div class="stepper-title">Verification &amp; setup</div>
+                <div class="stepper-desc">Bank details &amp; payment needs</div>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="onboarding-side-footer">
+          <svg class="side-shield-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l7 4v6c0 5-3.5 9-7 10-3.5-1-7-5-7-10V6l7-4z"/></svg>
+          <div>
+            <div class="side-footer-title">Reviewed before activation</div>
+            <p class="side-footer-desc">Your application is reviewed before payment and API access are enabled.</p>
+          </div>
+        </div>
+      </aside>
+
+      <section class="onboarding-main-card" aria-label="Merchant application form">
+        <!-- Step 1 -->
+        <form id="onboarding-step-1" class="step-panel is-active" data-step-panel="1" novalidate>
+          <div class="step-header-meta">
+            <div>
+              <h2 class="step-panel-heading">Your account</h2>
+              <p class="step-panel-sub">Your contact details &amp; security</p>
+            </div>
+            <span class="step-badge">Step 1 of 3</span>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="ob-fullname">Full name <span class="req-star" aria-hidden="true">*</span></label>
+            <input class="field-input" id="ob-fullname" name="fullName" type="text" placeholder="Your full name" required aria-describedby="ob-fullname-help ob-fullname-err">
+            <span class="field-helper" id="ob-fullname-help">Use your name, not your company or bank account name.</span>
+            <span class="field-error" id="ob-fullname-err" role="alert"></span>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="ob-pan">Individual PAN <span class="req-star" aria-hidden="true">*</span></label>
+            <input class="field-input" id="ob-pan" name="individual_pan" type="text" maxlength="10" placeholder="ABCPD1234F" required aria-describedby="ob-pan-help ob-pan-err">
+            <span class="field-helper" id="ob-pan-help">Use five capital letters (fourth letter P), four digits and one capital letter. Lowercase letters convert automatically.</span>
+            <span class="field-error" id="ob-pan-err" role="alert"></span>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label class="field-label" for="ob-mobile">Mobile Number <span class="req-star" aria-hidden="true">*</span></label>
+              <input class="field-input" id="ob-mobile" name="mobile" type="tel" inputmode="numeric" maxlength="10" placeholder="9876543210" required aria-describedby="ob-mobile-err">
+              <span class="field-error" id="ob-mobile-err" role="alert"></span>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="ob-email">Email Address <span class="req-star" aria-hidden="true">*</span></label>
+              <input class="field-input" id="ob-email" name="email" type="email" placeholder="you@company.com" required aria-describedby="ob-email-err">
+              <span class="field-error" id="ob-email-err" role="alert"></span>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label class="field-label" for="ob-password">Password <span class="req-star" aria-hidden="true">*</span></label>
+              <input class="field-input" id="ob-password" name="password" type="password" placeholder="Create a strong password" required aria-describedby="ob-pw-rules ob-password-err">
+              <span class="field-error" id="ob-password-err" role="alert"></span>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="ob-confirm">Confirm Password <span class="req-star" aria-hidden="true">*</span></label>
+              <input class="field-input" id="ob-confirm" name="confirmPassword" type="password" placeholder="Re-enter your password" required aria-describedby="ob-confirm-err">
+              <span class="field-error" id="ob-confirm-err" role="alert"></span>
+            </div>
+          </div>
+
+          <div id="ob-pw-rules" class="password-rules" aria-live="polite">
+            <div class="pw-rule" data-pw-rule="length">
+              <span class="pw-rule-icon" aria-hidden="true">&#10003;</span>
+              <span>8&#8211;15 characters</span>
+            </div>
+            <div class="pw-rule" data-pw-rule="types">
+              <span class="pw-rule-icon" aria-hidden="true">&#10003;</span>
+              <span>Three character types</span>
+            </div>
+            <div class="pw-rule" data-pw-rule="no-email">
+              <span class="pw-rule-icon" aria-hidden="true">&#10003;</span>
+              <span>Do not include your email name</span>
+            </div>
+          </div>
+
+          <hr class="form-divider">
+
+          <div class="form-footer-row">
+            <p class="form-alt-link">Already have an account? <a href="signin.html">Sign in</a></p>
+            <button type="submit" class="btn btn-burnt">Continue &#8594;</button>
+          </div>
+        </form>
+
+        <!-- Step 2: Your business -->
+        <form id="onboarding-step-2" class="step-panel" data-step-panel="2" novalidate>
+          <div class="step-header-meta">
+            <div>
+              <h2 class="step-panel-heading">Your business</h2>
+              <p class="step-panel-sub">Business profile &amp; address</p>
+            </div>
+            <span class="step-badge">Step 2 of 3</span>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label class="field-label" for="ob-btype">Business Type <span class="req-star" aria-hidden="true">*</span></label>
+              <select class="field-select" id="ob-btype" name="business_type" required aria-describedby="ob-btype-err">
+                <option value="">Select business type</option>
+                <option value="individual">Sole proprietorship / Individual</option>
+                <option value="partnership">Partnership</option>
+                <option value="llp">LLP</option>
+                <option value="private_limited">Private Limited</option>
+                <option value="public_limited">Public Limited</option>
+                <option value="opc">One Person Company (OPC)</option>
+                <option value="trust_society">Trust / Society</option>
+                <option value="other">Other</option>
+              </select>
+              <span class="field-error" id="ob-btype-err" role="alert"></span>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="ob-bcat">Business Category <span class="req-star" aria-hidden="true">*</span></label>
+              <select class="field-select" id="ob-bcat" name="business_category" required aria-describedby="ob-bcat-err">
+                <option value="">Select category</option>
+                <option value="retail">Retail</option>
+                <option value="ecommerce">E-commerce</option>
+                <option value="services">Services</option>
+                <option value="technology">Technology</option>
+                <option value="education">Education</option>
+                <option value="travel_hospitality">Travel &amp; Hospitality</option>
+                <option value="healthcare">Healthcare</option>
+                <option value="other">Other</option>
+              </select>
+              <span class="field-error" id="ob-bcat-err" role="alert"></span>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="ob-company">Legal Business Name <span class="req-star" aria-hidden="true">*</span></label>
+            <input class="field-input" id="ob-company" name="company_name" type="text" placeholder="Registered legal entity name" required aria-describedby="ob-company-err">
+            <span class="field-error" id="ob-company-err" role="alert"></span>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label class="field-label" for="ob-bpan">Business PAN <span class="req-star" aria-hidden="true">*</span></label>
+              <input class="field-input" id="ob-bpan" name="business_pan" type="text" maxlength="10" placeholder="AABCU9603R" required aria-describedby="ob-bpan-err">
+              <span class="field-error" id="ob-bpan-err" role="alert"></span>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="ob-gstin">GSTIN (Optional)</label>
+              <input class="field-input" id="ob-gstin" name="gstin" type="text" maxlength="15" placeholder="22AABCU9603R1ZM" aria-describedby="ob-gstin-err">
+              <span class="field-error" id="ob-gstin-err" role="alert"></span>
+            </div>
+          </div>
+
+          <div class="field-group" id="ob-cin-group" style="display:none;">
+            <label class="field-label" for="ob-cin">CIN <span class="req-star" aria-hidden="true">*</span></label>
+            <input class="field-input" id="ob-cin" name="cin" type="text" maxlength="21" placeholder="U20237BR2026PTC081940" aria-describedby="ob-cin-err">
+            <span class="field-error" id="ob-cin-err" role="alert"></span>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="ob-address">Registered Address <span class="req-star" aria-hidden="true">*</span></label>
+            <input class="field-input" id="ob-address" name="address" type="text" placeholder="Building, street, locality" required aria-describedby="ob-address-err">
+            <span class="field-error" id="ob-address-err" role="alert"></span>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label class="field-label" for="ob-city">City <span class="req-star" aria-hidden="true">*</span></label>
+              <input class="field-input" id="ob-city" name="city" type="text" placeholder="City" required aria-describedby="ob-city-err">
+              <span class="field-error" id="ob-city-err" role="alert"></span>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="ob-state">State <span class="req-star" aria-hidden="true">*</span></label>
+              <input class="field-input" id="ob-state" name="state" type="text" placeholder="State" required aria-describedby="ob-state-err">
+              <span class="field-error" id="ob-state-err" role="alert"></span>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label class="field-label" for="ob-pin">PIN Code <span class="req-star" aria-hidden="true">*</span></label>
+              <input class="field-input" id="ob-pin" name="pin_code" type="text" inputmode="numeric" maxlength="6" placeholder="110001" required aria-describedby="ob-pin-err">
+              <span class="field-error" id="ob-pin-err" role="alert"></span>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="ob-website">Website URL</label>
+              <input class="field-input" id="ob-website" name="website" type="url" placeholder="https://example.com" aria-describedby="ob-website-err">
+              <span class="field-error" id="ob-website-err" role="alert"></span>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label class="field-label" for="ob-appurl">App URL (Optional)</label>
+              <input class="field-input" id="ob-appurl" name="app_url" type="url" placeholder="https://play.google.com/...">
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="ob-refundurl">Refund Policy URL (Optional)</label>
+              <input class="field-input" id="ob-refundurl" name="refund_policy_url" type="url" placeholder="https://example.com/refunds">
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label class="field-label" for="ob-privacyurl">Privacy Policy URL (Optional)</label>
+              <input class="field-input" id="ob-privacyurl" name="privacy_policy_url" type="url" placeholder="https://example.com/privacy">
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="ob-termsurl">Terms URL (Optional)</label>
+              <input class="field-input" id="ob-termsurl" name="terms_policy_url" type="url" placeholder="https://example.com/terms">
+            </div>
+          </div>
+
+          <hr class="form-divider">
+
+          <div class="form-footer-row">
+            <button type="button" class="btn btn-secondary" data-step-prev="1">&#8592; Back</button>
+            <button type="submit" class="btn btn-burnt">Continue &#8594;</button>
+          </div>
+        </form>
+
+        <!-- Step 3: Verification & setup -->
+        <form id="onboarding-step-3" class="step-panel" data-step-panel="3" novalidate>
+          <div class="step-header-meta">
+            <div>
+              <h2 class="step-panel-heading">Verification &amp; setup</h2>
+              <p class="step-panel-sub">Bank details &amp; payment needs</p>
+            </div>
+            <span class="step-badge">Step 3 of 3</span>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label class="field-label" for="ob-holder">Account Holder Name <span class="req-star" aria-hidden="true">*</span></label>
+              <input class="field-input" id="ob-holder" name="account_holder_name" type="text" placeholder="Business bank account name" required aria-describedby="ob-holder-err">
+              <span class="field-error" id="ob-holder-err" role="alert"></span>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="ob-bank">Bank Name <span class="req-star" aria-hidden="true">*</span></label>
+              <input class="field-input" id="ob-bank" name="bank_name" type="text" placeholder="e.g. HDFC Bank" required aria-describedby="ob-bank-err">
+              <span class="field-error" id="ob-bank-err" role="alert"></span>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label class="field-label" for="ob-acct">Account Number <span class="req-star" aria-hidden="true">*</span></label>
+              <input class="field-input" id="ob-acct" name="account_number" type="text" inputmode="numeric" maxlength="18" placeholder="9 to 18 digits" required aria-describedby="ob-acct-err">
+              <span class="field-error" id="ob-acct-err" role="alert"></span>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="ob-acct-confirm">Confirm Account Number <span class="req-star" aria-hidden="true">*</span></label>
+              <input class="field-input" id="ob-acct-confirm" name="confirm_account_number" type="text" inputmode="numeric" maxlength="18" placeholder="Re-enter account number" required aria-describedby="ob-acct-confirm-err">
+              <span class="field-error" id="ob-acct-confirm-err" role="alert"></span>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label class="field-label" for="ob-ifsc">IFSC Code <span class="req-star" aria-hidden="true">*</span></label>
+              <input class="field-input" id="ob-ifsc" name="ifsc" type="text" maxlength="11" placeholder="HDFC0001234" required aria-describedby="ob-ifsc-err">
+              <span class="field-error" id="ob-ifsc-err" role="alert"></span>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="ob-volume">Expected Monthly Volume <span class="req-star" aria-hidden="true">*</span></label>
+              <select class="field-select" id="ob-volume" name="monthly_volume" required aria-describedby="ob-volume-err">
+                <option value="">Select monthly volume</option>
+                <option value="below_1_lakh">Below &#8377;1 Lakh</option>
+                <option value="1_5_lakh">&#8377;1 &#8211; 5 Lakh</option>
+                <option value="5_25_lakh">&#8377;5 &#8211; 25 Lakh</option>
+                <option value="25_lakh_1_crore">&#8377;25 Lakh &#8211; 1 Crore</option>
+                <option value="above_1_crore">Above &#8377;1 Crore</option>
+              </select>
+              <span class="field-error" id="ob-volume-err" role="alert"></span>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label class="field-label" for="ob-atv">Average Transaction Value (&#8377;) <span class="req-star" aria-hidden="true">*</span></label>
+              <input class="field-input" id="ob-atv" name="average_transaction_value" type="number" min="1" placeholder="1250" required aria-describedby="ob-atv-err">
+              <span class="field-error" id="ob-atv-err" role="alert"></span>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="ob-txcount">Expected Monthly Transactions <span class="req-star" aria-hidden="true">*</span></label>
+              <input class="field-input" id="ob-txcount" name="expected_monthly_transactions" type="number" min="1" placeholder="500" required aria-describedby="ob-txcount-err">
+              <span class="field-error" id="ob-txcount-err" role="alert"></span>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="ob-integration">Integration Type <span class="req-star" aria-hidden="true">*</span></label>
+            <select class="field-select" id="ob-integration" name="integration_type" required aria-describedby="ob-integration-err">
+              <option value="">Select integration type</option>
+              <option value="website">Website Checkout</option>
+              <option value="mobile_app">Mobile App SDK</option>
+              <option value="api">Payment APIs</option>
+              <option value="payment_links">Payment Links</option>
+              <option value="other">Other</option>
+            </select>
+            <span class="field-error" id="ob-integration-err" role="alert"></span>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">Payment Methods Needed <span class="req-star" aria-hidden="true">*</span></span>
+            <div class="checkbox-grid" role="group" aria-label="Payment Methods Needed">
+              <label class="checkbox-pill"><input type="checkbox" name="payment_methods" value="upi" checked> UPI</label>
+              <label class="checkbox-pill"><input type="checkbox" name="payment_methods" value="cards"> Cards</label>
+              <label class="checkbox-pill"><input type="checkbox" name="payment_methods" value="net_banking"> Net Banking</label>
+              <label class="checkbox-pill"><input type="checkbox" name="payment_methods" value="wallets"> Wallets</label>
+              <label class="checkbox-pill"><input type="checkbox" name="payment_methods" value="other"> Other</label>
+            </div>
+            <span class="field-error" id="ob-methods-err" role="alert"></span>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="ob-desc">Business Description <span class="req-star" aria-hidden="true">*</span></label>
+            <textarea class="field-textarea" id="ob-desc" name="business_description" rows="3" placeholder="Briefly describe your products, services and customer flow." required aria-describedby="ob-desc-err"></textarea>
+            <span class="field-error" id="ob-desc-err" role="alert"></span>
+          </div>
+
+          <hr class="form-divider">
+
+          <div class="form-footer-row">
+            <button type="button" class="btn btn-secondary" data-step-prev="2">&#8592; Back</button>
+            <button type="submit" class="btn btn-burnt">Submit application &#8594;</button>
+          </div>
+        </form>
+
+        <!-- Submitted Confirmation -->
+        <div class="step-panel" data-step-panel="4">
+          <div class="step-header-meta">
+            <div>
+              <h2 class="step-panel-heading">Application submitted</h2>
+              <p class="step-panel-sub">Your application has been recorded for review.</p>
+            </div>
+            <span class="step-badge">Under Review</span>
+          </div>
+
+          <div class="form-status-banner form-status-banner--success is-visible">
+            Your merchant onboarding application is saved locally and queued for KYC &amp; partner review. Service access remains disabled until approved.
+          </div>
+
+          <div class="step-summary-card">
+            <div class="step-summary-grid" data-application-summary></div>
+          </div>
+
+          <hr class="form-divider">
+
+          <div class="form-footer-row">
+            <a class="text-link" href="merchant-onboarding.html">View onboarding guide &#8599;</a>
+            <a class="btn btn-burnt" href="signin.html">Go to Sign in &#8594;</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer-slim">
+    <div class="container footer-slim-inner">
+      <div class="social-links">
+        <a class="social-link" href="#" aria-label="Facebook">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 9H16V6h-2.5C11.57 6 10 7.57 10 9.5V11H8v3h2v7h3v-7h2.5l.5-3H13v-1.5c0-.28.22-.5.5-.5z"/></svg>
+        </a>
+        <a class="social-link" href="#" aria-label="Instagram">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a class="social-link" href="#" aria-label="LinkedIn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.94 8.5H4V19h2.94V8.5zM5.47 4a1.73 1.73 0 100 3.46 1.73 1.73 0 000-3.46zM20 12.92c0-2.97-1.59-4.62-3.95-4.62-1.82 0-2.64 1-3.09 1.7V8.5H10c.04.88 0 10.5 0 10.5h2.96v-5.86c0-.31.02-.63.11-.85.25-.63.82-1.28 1.78-1.28 1.25 0 1.75.95 1.75 2.35V19H20v-6.08z"/></svg>
+        </a>
+      </div>
+      <p class="footer-copy">&#169; 2026 BankU Private Limited , CIN- U20237BR2026PTC081940</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

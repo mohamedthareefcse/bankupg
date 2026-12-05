@@ -4,7 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Create Your Merchant Account · Indian</title>
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261204d">
+  <link rel="icon" type="image/png" href="assets/img/banku-icon.png">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261205a">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -24,9 +25,14 @@
       <div class="header-actions">
         <a class="header-signin" href="signin.html">Sign in</a>
         <a class="btn btn-primary" href="onboarding.html">SignUP &#8599;</a>
+        <button type="button" class="menu-toggle" data-public-menu aria-expanded="false" aria-controls="public-navigation" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
       </div>
-
-      <button type="button" class="menu-toggle" data-public-menu aria-expanded="false" aria-controls="public-navigation">Menu</button>
 
       <nav id="public-navigation" class="mobile-menu" aria-label="Mobile navigation">
         <a href="index.html#platform">Products</a>
@@ -82,13 +88,6 @@
       <section class="onboarding-main-card" aria-label="Merchant application form">
         <!-- Step 1 -->
         <form id="onboarding-step-1" class="step-panel is-active" data-step-panel="1" novalidate>
-          <div class="step-header-meta">
-            <div>
-              <h2 class="step-panel-heading">Your account</h2>
-              <p class="step-panel-sub">Your contact details &amp; security</p>
-            </div>
-            <span class="step-badge">Step 1 of 3</span>
-          </div>
 
           <div class="field-group">
             <label class="field-label" for="ob-fullname">Full name <span class="req-star" aria-hidden="true">*</span></label>
@@ -157,13 +156,6 @@
 
         <!-- Step 2: Your business -->
         <form id="onboarding-step-2" class="step-panel" data-step-panel="2" novalidate>
-          <div class="step-header-meta">
-            <div>
-              <h2 class="step-panel-heading">Your business</h2>
-              <p class="step-panel-sub">Business profile &amp; address</p>
-            </div>
-            <span class="step-badge">Step 2 of 3</span>
-          </div>
 
           <div class="form-grid-2">
             <div class="field-group">
@@ -293,13 +285,6 @@
 
         <!-- Step 3: Verification & setup -->
         <form id="onboarding-step-3" class="step-panel" data-step-panel="3" novalidate>
-          <div class="step-header-meta">
-            <div>
-              <h2 class="step-panel-heading">Verification &amp; setup</h2>
-              <p class="step-panel-sub">Bank details &amp; payment needs</p>
-            </div>
-            <span class="step-badge">Step 3 of 3</span>
-          </div>
 
           <div class="form-grid-2">
             <div class="field-group">
@@ -395,6 +380,14 @@
             <span class="field-error" id="ob-desc-err" role="alert"></span>
           </div>
 
+          <div class="field-group">
+            <label class="checkbox-pill" style="display:flex;align-items:flex-start;gap:10px;padding:12px 14px;width:100%;font-size:13px;line-height:1.5;font-weight:500;">
+              <input type="checkbox" id="ob-terms" name="accept_terms" required style="margin-top:3px;flex-shrink:0;">
+              <span>I confirm that the information provided is accurate, that I am authorised to apply for this business, and that I agree to the <a href="/legal/terms" target="_blank" style="color:#BD4C0B;font-weight:600;text-decoration:underline;">Terms &amp; Conditions</a> and <a href="/legal/privacy" target="_blank" style="color:#BD4C0B;font-weight:600;text-decoration:underline;">Privacy Policy</a>.</span>
+            </label>
+            <span class="field-error" id="ob-terms-err" role="alert"></span>
+          </div>
+
           <hr class="form-divider">
 
           <div class="form-footer-row">
@@ -414,7 +407,7 @@
           </div>
 
           <div class="form-status-banner form-status-banner--success is-visible">
-            Your merchant onboarding application is saved locally and queued for KYC &amp; partner review. Service access remains disabled until approved.
+            Your merchant onboarding application has been prepared for KYC &amp; partner review. No passwords or bank details are stored in your browser. Service access remains disabled until approved.
           </div>
 
           <div class="step-summary-card">
@@ -449,6 +442,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/app.js"></script>
+  <script src="assets/js/app.js?v=20261205a"></script>
 </body>
 </html>

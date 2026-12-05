@@ -4,7 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Merchant Onboarding &amp; KYC · Indian</title>
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261204d">
+  <link rel="icon" type="image/png" href="assets/img/banku-icon.png">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261205a">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -24,9 +25,14 @@
       <div class="header-actions">
         <a class="header-signin" href="signin.html">Sign in</a>
         <a class="btn btn-primary" href="onboarding.html">SignUP &#8599;</a>
+        <button type="button" class="menu-toggle" data-public-menu aria-expanded="false" aria-controls="public-navigation" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
       </div>
-
-      <button type="button" class="menu-toggle" data-public-menu aria-expanded="false" aria-controls="public-navigation">Menu</button>
 
       <nav id="public-navigation" class="mobile-menu" aria-label="Mobile navigation">
         <a href="index.html#platform">Products</a>
@@ -43,7 +49,7 @@
       <div class="container mo-hero-grid">
         <div>
           <span class="eyebrow">&#8212; MERCHANT ONBOARDING</span>
-          <h1 class="mo-hero-title">
+          <h1 class="mo-hero-title inner-hero-title">
             A considered path<br>
             to approved access.
           </h1>
@@ -54,10 +60,7 @@
 
         <div class="panel-dark panel-dark--arc-tr mo-brand-card">
           <div class="mo-icon-box" aria-hidden="true">
-            <svg width="32" height="32" viewBox="0 0 26 26" fill="none">
-              <rect width="26" height="26" rx="7" fill="#32135f"/>
-              <path d="M7 7h7.5a3.5 3.5 0 0 1 0 7H7V7zm0 7h8.2a3.5 3.5 0 0 1 0 7H7v-7z" fill="#f47721"/>
-            </svg>
+            <img src="assets/img/banku-icon.png" alt="BankU" style="width:32px;height:32px;border-radius:7px;object-fit:contain;">
           </div>
           <div class="mo-legal-tiny">BANKU PRIVATE LIMITED</div>
           <div class="mo-gateway-title">India&#8217;s Payment Gateway</div>
@@ -153,6 +156,16 @@
         </div>
       </div>
     </section>
+
+    <section class="inner-section" style="background:#F9F6FD;">
+      <div class="container" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;">
+        <div>
+          <span class="eyebrow">READY TO BEGIN?</span>
+          <h2 class="inner-section-title" style="margin:6px 0 0;">Start your BankU PG application.</h2>
+        </div>
+        <a class="btn btn-primary" href="onboarding.html">SignUP &#8594;</a>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -201,10 +214,10 @@
           <ul class="footer-col-list">
             <li><a href="merchant-onboarding.html">Onboarding guide</a></li>
             <li><a href="index.html#developers">Integration overview</a></li>
-            <li><a href="legal.html?doc=kyc-aml">KYC &amp; AML</a></li>
-            <li><a href="legal.html?doc=refunds">Refund &amp; cancellation</a></li>
-            <li><a href="legal.html?doc=restricted">Restricted businesses</a></li>
-            <li><a href="legal.html?doc=grievance">Grievance redressal</a></li>
+            <li><a href="/legal/kyc-aml">KYC &amp; AML</a></li>
+            <li><a href="/legal/refunds">Refund &amp; cancellation</a></li>
+            <li><a href="/legal/restricted-businesses">Restricted businesses</a></li>
+            <li><a href="/legal/grievance">Grievance redressal</a></li>
           </ul>
         </div>
       </div>
@@ -236,6 +249,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/app.js"></script>
+  <script src="assets/js/app.js?v=20261205a"></script>
 </body>
 </html>

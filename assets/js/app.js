@@ -49,7 +49,7 @@
     });
 
     window.addEventListener('resize', function () {
-      if (window.innerWidth >= 768) closeMobileMenu();
+      if (window.innerWidth >= 1024) closeMobileMenu();
     });
   }
 
@@ -63,6 +63,11 @@
       var target = document.querySelector(targetId);
       if (!target) return;
       e.preventDefault();
+      if (window.history && window.history.pushState) {
+        window.history.pushState(null, '', targetId);
+      } else {
+        window.location.hash = targetId;
+      }
       target.scrollIntoView({
         behavior: prefersReducedMotion ? 'auto' : 'smooth',
         block: 'start'
@@ -150,16 +155,29 @@
         trackerStatusEl.textContent = state === 'C' ? 'Confirmed' : 'Waiting';
       }
 
-      if (state === 'B') {
+      if (state === 'A') {
+        if (!prefersReducedMotion) {
+          activeTimers.push(setTimeout(function () {
+            toggleSheet(true);
+            activeTimers.push(setTimeout(function () {
+              toggleSheet(false);
+              setDemoState('B', 'Paytm');
+            }, 1800));
+          }, 2200));
+        }
+      } else if (state === 'B') {
         activeTimers.push(setTimeout(function () {
           setDemoState('C', chosenApp);
-        }, 3200));
+        }, 2800));
       } else if (state === 'C') {
         activeTimers.push(setTimeout(function () {
           setDemoState('A');
         }, 2200));
       }
     }
+
+    // Start the demo loop when the page opens (~9s full cycle)
+    setDemoState('A');
 
     demoWidget.addEventListener('click', function (e) {
       var actionEl = e.target.closest('[data-demo-action]');
@@ -445,30 +463,16 @@
         valid = setFieldError(null, 'ob-methods-err', checkedMethods.length > 0 ? '' : 'Select at least one payment method.') && valid;
         valid = setFieldError(descInput, 'ob-desc-err', descInput.value.trim() ? '' : 'Provide a brief business description.') && valid;
 
+        var termsCheckbox = document.getElementById('ob-terms');
+        valid = setFieldError(termsCheckbox, 'ob-terms-err', (termsCheckbox && termsCheckbox.checked) ? '' : 'Please confirm accuracy and accept the Terms & Conditions and Privacy Policy.') && valid;
+
         if (valid) {
           formData.bankName = bankInput.value.trim();
           formData.ifsc = ifscVal;
           formData.integrationType = integrationInput.value;
           formData.paymentMethods = checkedMethods;
 
-          try {
-            localStorage.setItem('bankupg_application', JSON.stringify(formData));
-            var users = JSON.parse(localStorage.getItem('bankupg_users') || '[]');
-            users = users.filter(function (u) {
-              return u.email.toLowerCase() !== formData.email.toLowerCase();
-            });
-            users.push({
-              email: formData.email,
-              password: formData.password,
-              fullName: formData.fullName,
-              companyName: formData.companyName,
-              bankName: formData.bankName,
-              ifsc: formData.ifsc
-            });
-            localStorage.setItem('bankupg_users', JSON.stringify(users));
-          } catch (err) {
-            /* ignore storage quota errors */
-          }
+          // Static frontend: do not store passwords or bank details in browser localStorage
 
           var summaryEl = document.querySelector('[data-application-summary]');
           if (summaryEl) {
@@ -514,49 +518,11 @@
 
       if (!valid) return;
 
-      var users = [];
-      try {
-        users = JSON.parse(localStorage.getItem('bankupg_users') || '[]');
-      } catch (err) {
-        users = [];
-      }
-
-      var matchedUser = null;
-      for (var i = 0; i < users.length; i++) {
-        if (users[i].email.toLowerCase() === emailVal.toLowerCase()) {
-          matchedUser = users[i];
-          break;
-        }
-      }
-
-      if (!matchedUser) {
-        setFieldError(siEmail, 'si-email-err', 'No account found for this email. Please complete onboarding first.');
-        return;
-      }
-
-      if (matchedUser.password !== pwVal) {
-        setFieldError(siPassword, 'si-password-err', 'Incorrect password. Please try again.');
-        return;
-      }
-
-      try {
-        localStorage.setItem('bankupg_session', JSON.stringify({
-          email: matchedUser.email,
-          fullName: matchedUser.fullName,
-          companyName: matchedUser.companyName,
-          bankName: matchedUser.bankName,
-          ifsc: matchedUser.ifsc
-        }));
-      } catch (err) {
-        /* ignore */
-      }
-
+      // Static frontend: do not read or verify passwords from browser localStorage
       if (siStatus) {
-        siStatus.className = 'form-status-banner is-visible form-status-banner--success';
-        siStatus.textContent = 'Signed in successfully. Opening your workspace...';
+        siStatus.className = 'form-status-banner is-visible form-status-banner--info';
+        siStatus.textContent = 'Sign-in requires a connected BankU PG server. No credentials are stored or verified in this browser.';
       }
-
-      window.location.href = 'dashboard.html';
     });
   }
 
@@ -1098,5 +1064,369 @@
         changePwForm.reset();
       });
     }
+  }
+
+  /* ------------------------------------------------------------------------
+     9. Legal Centre Full Policies & /legal/* Routing
+     ------------------------------------------------------------------------ */
+  var legalRoot = document.querySelector('[data-legal-centre]');
+  if (legalRoot) {
+    var LEGAL_DOCS = {
+      'terms': {
+        pageTitle: 'Terms of Service \u00b7 Indian',
+        title: 'Terms of Service',
+        subtitle: 'These terms govern business access to the BankU PG website, merchant portal and approved payment-operations services.',
+        effective: 'Effective: 26 October 2026',
+        sections: [
+          {
+            h: '01 Agreement and eligibility',
+            p: ['These terms apply between BankU Private Limited ("BankU PG") and the business applying for or using the service. The applicant must be legally capable and authorised to bind the named business. Signup is an application, not an assurance of approval or activation. These website terms operate with the signed Merchant Agreement, Commercial Schedule and applicable policies; signed account documents prevail for account-specific commercial terms.']
+          },
+          {
+            h: '02 BankU PG\u2019s role and service availability',
+            p: ['BankU PG provides a technology and operations interface for capabilities approved and activated for a merchant. Depending on the account, these may include UPI collection, supported payment methods, payment links, dashboards, reports, reconciliation, refund initiation, payment-status tracking and approved business payouts. Processing, holding and settlement of funds may be performed by the relevant bank or payment partner under its arrangements.'],
+            callout: {
+              title: 'No bank or regulatory-status claim',
+              text: 'BankU PG is not represented as a bank, deposit-taking institution or authorised payment aggregator unless that status is independently established. A partner\u2019s licence or authorisation is not BankU PG\u2019s authorisation. Partner names, logos and regulatory descriptions will be published only after the relationship and permission are verified.'
+            }
+          },
+          {
+            h: '03 Onboarding and ongoing review',
+            p: ['Activation depends on complete KYC information, business eligibility, risk assessment, service availability and relevant partner approval. BankU PG or the responsible partner may request updated information when ownership, products, websites, transaction patterns or risk factors change. Service availability may vary by merchant category, KYC status and partner eligibility.']
+          },
+          {
+            h: '04 Account security and instructions',
+            ul: [
+              'Keep passwords, client IDs, encrypted keys, secret keys and devices secure.',
+              'Use production API credentials only from protected server environments.',
+              'Maintain accurate business, callback, server-IP and authorised-user information.',
+              'Submit complete, accurate and authorised payer, beneficiary and transaction instructions.',
+              'Use stable references and verify final status before retrying an uncertain transaction.',
+              'Notify BankU PG promptly of suspected compromise or unauthorised activity.'
+            ]
+          },
+          {
+            h: '05 Pricing, taxes and limits',
+            p: ['Setup, subscription, transaction, payout, refund and dispute-related charges, if applicable, must be disclosed in the written Commercial Schedule before activation. Applicable GST and statutory taxes will be shown separately on invoices. Limits depend on payment-network rules, banking arrangements, merchant KYC and risk assessment and will be communicated at activation or through the applicable merchant interface. No undisclosed fee may be imposed.']
+          },
+          {
+            h: '06 Settlement, cut-offs, holds and reserves',
+            p: ['Settlement follows the signed Merchant Agreement and the processing partner\u2019s approved arrangement. Account-specific cycles and cut-off times are communicated in signed documents or the merchant interface; no universal or instant settlement promise is made. A reserve, delayed settlement or hold must have a basis in the agreement, network rules or law. Where disclosure is permitted, the reason, review process and release conditions will be communicated. Nothing creates an unrestricted right to retain merchant funds indefinitely.']
+          },
+          {
+            h: '07 Refunds, failures and disputes',
+            p: ['Refunds, failed-transaction reversals and chargebacks are governed by the Refund & Cancellation Policy, applicable consumer rights, payment-system rules and the relevant provider process. Merchant refund obligations are not replaced by BankU PG procedures. Merchants must retain invoices, fulfilment evidence, customer communications and other records required to respond to a dispute.']
+          },
+          {
+            h: '08 Restricted business and conduct',
+            p: ['BankU PG may be used only for the approved business, products, website and transaction purpose. Illegal activity, undisclosed collection for another merchant, transaction laundering, deceptive schemes, prohibited goods and attempts to evade limits or security controls are forbidden. The Restricted Business Policy forms part of these terms.']
+          },
+          {
+            h: '09 Availability, partners and communication',
+            p: ['Availability can be affected by maintenance, payment-network events, banking downtime, legal instructions or events beyond reasonable control. A partner disruption does not automatically remove applicable communication, reconciliation, dispute-handling or resolution obligations. BankU PG will coordinate with the responsible processor or bank where appropriate without representing third-party services as its own authorisation.']
+          },
+          {
+            h: '10 Suspension and termination',
+            p: ['Access may be restricted or suspended where reasonably necessary to investigate misuse, protect users, follow a partner or legal direction, address incomplete verification or manage material risk. Merchants may request closure after pending transactions, settlements, fees, disputes and lawful holds are addressed. Record-retention and surviving contractual duties continue where applicable.']
+          },
+          {
+            h: '11 Liability',
+            p: ['Each party remains responsible for its contractual obligations, breaches and resulting liability under applicable law. Any limitation or exclusion must be clearly stated in the signed Merchant Agreement. A service-fee cap will not exclude or reduce merchant settlements or customer refunds otherwise payable. Fraud, wilful misconduct and liabilities that cannot legally be excluded remain outside an inappropriate exclusion or cap.']
+          },
+          {
+            h: '12 Governing law and dispute resolution',
+            p: ['These proposed terms are governed by the laws of India. Subject to applicable law and competent courts, jurisdiction is Delhi. Parties should first attempt written resolution and mutual discussion. For B2B merchant disputes, arbitration applies only where expressly included in the signed agreement: a sole impartial arbitrator appointed jointly, under the Arbitration and Conciliation Act, 1996, with seat in New Delhi and proceedings in English. If appointment cannot be agreed, the statutory appointment process applies. Consumer rights, regulatory remedies and non-waivable protections remain unaffected.']
+          }
+        ]
+      },
+      'privacy': {
+        pageTitle: 'Privacy Policy \u00b7 Indian',
+        title: 'Privacy Policy',
+        subtitle: 'This policy explains how BankU PG collects, uses, shares, protects and retains personal and business information.',
+        effective: 'Effective: 26 October 2026',
+        sections: [
+          {
+            h: '01 Scope and contact',
+            p: ['This policy applies to visitors, applicants, authorised merchant users, integration contacts, beneficiaries and other people whose information is processed through BankU PG. General privacy enquiries may be sent to compliance@bankupg.com. Privacy, correction and deletion requests should be sent to Neha Gupta at neha@bankupg.com.']
+          },
+          {
+            h: '02 Information collected',
+            ul: [
+              'Contact and account information, including name, business email, mobile number and authentication records.',
+              'Business, ownership, authorisation, KYC, address, bank-account and supporting-document information needed for onboarding.',
+              'Transaction, payer or beneficiary, settlement, refund, dispute and reconciliation records.',
+              'Technical data such as IP address, browser, API request metadata, callbacks, security and audit logs.',
+              'Support, compliance, grievance and account-management communications.',
+              'Personal KYC records are collected through a secure submission process and are not displayed on public pages.'
+            ]
+          },
+          {
+            h: '03 Purpose and lawful use',
+            p: ['Information is used only where needed for application review, service delivery, authentication, payment instructions, reconciliation, fraud prevention, compliance, support, disputes, security and lawful record keeping. Depending on the context, processing may be required to take pre-contract steps, perform an agreement, comply with law, protect legitimate operational interests or act on valid consent.']
+          },
+          {
+            h: '04 Sharing',
+            p: ['Information may be shared only as necessary with the actual bank or payment processor for an enabled service, identity-verification and risk providers, infrastructure and security vendors, professional advisers, auditors, authorities where legally required, or a lawful business successor. BankU PG does not sell personal information. Actual processors and allocations of responsibility must match the operative contracts.']
+          },
+          {
+            h: '05 Retention',
+            p: ['Records are retained according to applicable law, BankU PG\u2019s actual role and relevant partner obligations. Where applicable KYC or AML requirements require it, transaction records are retained for at least five years from the transaction date and identification records for at least five years after the business relationship ends. Records may be retained longer for tax, accounting, litigation, investigations or another lawful obligation. Other personal data is securely deleted or anonymised when its purpose and applicable retention requirement end.']
+          },
+          {
+            h: '06 Privacy requests',
+            p: ['After appropriate verification and subject to applicable law, an individual may request access, correction, updating or deletion, withdraw eligible consent or raise a concern. Deletion may be restricted where transaction, fraud-prevention, tax, security, investigation or legal records must be retained. BankU PG will explain an applicable restriction instead of promising immediate deletion of every record.']
+          },
+          {
+            h: '07 Security',
+            p: ['BankU PG applies safeguards appropriate to the information and service, and users must also protect their credentials, systems and devices. No internet service can guarantee absolute security. BankU PG does not claim a security certification, completed audit or particular technical control unless it has been implemented and verified.']
+          },
+          {
+            h: '08 Cookies',
+            p: ['The portal uses essential cookies for sessions, authentication and request protection. If analytics, advertising or other optional technologies are introduced, disclosures and consent controls will be updated before use where required.']
+          },
+          {
+            h: '09 Children and sensitive data',
+            p: ['BankU PG is a business service and is not intended for children. Never place passwords, OTPs, PINs, CVVs, secret keys, complete account credentials or unnecessary personal information in public fields, URLs, screenshots or client-side code.']
+          },
+          {
+            h: '10 Updates and grievances',
+            p: ['This policy may be updated when services, providers or legal obligations change. Material revisions will show a new effective date. A privacy grievance may be raised under the Grievance Redressal Policy without restricting statutory rights.']
+          }
+        ]
+      },
+      'refunds': {
+        pageTitle: 'Refund & Cancellation Policy \u00b7 Indian',
+        title: 'Refund & Cancellation Policy',
+        subtitle: 'How successful payments, failed transactions, reversals, payouts, chargebacks and account cancellation are handled.',
+        effective: 'Effective: 26 October 2026',
+        sections: [
+          {
+            h: '01 Scope and consumer rights',
+            p: ['Refunds for successful payments follow the merchant\u2019s disclosed cancellation and refund policy and applicable consumer rights. This policy does not remove a merchant\u2019s obligations or replace payment-system, bank, network or statutory requirements.']
+          },
+          {
+            h: '02 Successful-payment refunds',
+            p: ['A merchant must assess and approve a customer request under its published policy and applicable law. A refund should ordinarily return to the original payment source; payment to another account requires a permitted and verified exception process. The time required to approve and initiate a refund is separate from the time a bank or payment provider needs to credit it. BankU PG does not promise one universal credit timeline.']
+          },
+          {
+            h: '03 References, fees and status',
+            p: ['Where available, the merchant or customer will receive a refund reference and status. The treatment of original processing charges and any refund fee must be disclosed in the Commercial Schedule before activation. A merchant policy cannot remove refund rights available under applicable law.']
+          },
+          {
+            h: '04 Failed transactions and reversals',
+            p: ['If a customer is debited but the payment does not complete successfully, the applicable failed-transaction process and relevant RBI or payment-system reversal timelines apply. An ordinary merchant refund policy cannot extend or replace those requirements. Applicable compensation and complaint rights remain available. The responsible processor or bank will be coordinated with using the payment reference.']
+          },
+          {
+            h: '05 Uncertain payments and payouts',
+            p: ['A pending or uncertain status must be reconciled before a replacement payment, payout or manual refund is initiated. Customers should not be told to pay again while the original transaction remains unresolved without a clear explanation. A payout may no longer be cancellable after acceptance by the responsible provider.']
+          },
+          {
+            h: '06 Chargebacks and disputes',
+            p: ['The merchant will be notified of the dispute reason, evidence requirements and response deadline. Evidence may include invoices, order records, delivery or service-completion proof, customer communications and cancellation or refund records. Any debit or hold follows the applicable agreement and network rules. Available contest and escalation options will be explained; final outcomes remain subject to the relevant dispute process.']
+          },
+          {
+            h: '07 Fair recovery',
+            p: ['Chargeback-related fees must be disclosed in advance. BankU PG will not apply duplicate recovery for the same amount when it has already been refunded or finally resolved. A hold or reserve must have a contractual, network or legal basis and follow the review and release terms applicable to the account.']
+          },
+          {
+            h: '08 Requesting support',
+            p: ['Email compliance@bankupg.com with the transaction reference, date, amount and a concise description, plus relevant non-sensitive evidence. Never send an OTP, PIN, CVV, password, secret key or complete account credential. BankU PG will maintain the available reference and communicate material progress or required information.']
+          },
+          {
+            h: '09 Account and service-fee cancellation',
+            p: ['Any setup, subscription or platform-fee refundability is stated in the applicable Commercial Schedule. Account closure may be requested after pending transactions, balances, settlements, disputes, fees and lawful holds are addressed. Closure does not cancel instructions already submitted or remove lawful retention obligations.']
+          }
+        ]
+      },
+      'restricted-businesses': {
+        pageTitle: 'Restricted Business Policy \u00b7 Indian',
+        title: 'Restricted Business Policy',
+        subtitle: 'The businesses and transaction activity BankU PG cannot accept, and categories that require enhanced review.',
+        effective: 'Effective: 26 October 2026',
+        sections: [
+          {
+            h: '01 Approved use only',
+            p: ['Use BankU PG only for the business, website, products, customers and transaction purpose disclosed and approved during onboarding. Merchants must hold every licence, registration, consent and permission required for their activity.']
+          },
+          {
+            h: '02 Prohibited businesses and activity',
+            ul: [
+              'Illegal goods or services.',
+              'Fraud, money laundering, terrorist financing or sanctions evasion.',
+              'Counterfeit or stolen goods and intellectual-property infringement.',
+              'Ponzi schemes, pyramid schemes and deceptive investment schemes.',
+              'Illegal betting, gambling and prohibited gaming.',
+              'Illegal drugs, weapons and other prohibited materials.',
+              'Illegal sexual content or exploitation-related material.',
+              'Financial services operated without required permissions.',
+              'Undisclosed collection for another merchant, unapproved sub-merchants or transaction laundering.'
+            ]
+          },
+          {
+            h: '03 Higher-risk categories',
+            p: ['Crypto or virtual digital assets, forex, gaming, donations, pharmaceuticals and travel require a separate assessment and written partner approval where legally permitted. Approval does not override a legal prohibition. Service eligibility may change when the merchant\u2019s products, ownership, market, website or transaction profile changes.']
+          },
+          {
+            h: '04 Platform and transaction integrity',
+            p: ['Do not conceal the true merchant, payer, beneficiary, product or purpose; split transactions to avoid limits; submit misleading descriptions; share credentials between unrelated entities; forge callbacks; place secret keys in client-side code; probe security controls; or retry uncertain transactions without checking final status.']
+          },
+          {
+            h: '05 Review and enforcement',
+            p: ['BankU PG or the responsible partner may request information, reject an instruction, limit functionality or suspend access where reasonably necessary to investigate a violation, comply with law or provider restrictions, or protect users. The reason and a review route will be provided where legally and operationally permitted.']
+          },
+          {
+            h: '06 Scope and reporting',
+            p: ['This list is not exhaustive. Applicable laws, payment-network rules and verified partner restrictions also govern acceptance. Report suspected misuse to compliance@bankupg.com using non-sensitive evidence. Do not test a suspected vulnerability against live accounts or data without written authorisation.']
+          }
+        ]
+      },
+      'kyc-aml': {
+        pageTitle: 'Merchant Onboarding & KYC \u00b7 Indian',
+        title: 'Merchant Onboarding & KYC',
+        subtitle: 'Business-verification information that may be securely requested before approved services are activated.',
+        effective: 'Effective: 26 October 2026',
+        sections: [
+          {
+            h: '01 Purpose and outcome',
+            p: ['BankU PG and relevant partners review identity, ownership, authority, business activity and intended transactions to reduce fraud, money laundering, terrorist financing and misuse and to meet applicable requirements. Signup does not guarantee approval. Only approved and configured services become available.']
+          },
+          {
+            h: '02 General merchant information',
+            ul: [
+              'Legal name, business category and business address.',
+              'Applicable PAN and GST registration information.',
+              'Business bank-account proof, such as a cancelled cheque or bank statement.',
+              'Website, app or other verifiable evidence of business activity.',
+              'Products or services, pricing, fulfilment, expected volume and average transaction value.',
+              'Contact, privacy, terms and refund or cancellation policies and required business licences.'
+            ]
+          },
+          {
+            h: '03 Sole proprietorship',
+            ul: [
+              'Proprietor PAN and acceptable identity and address proof.',
+              'Applicable business or activity proof, which may include GST, Udyam, Shop and Establishment registration or other accepted evidence.',
+              'Bank-account proof establishing the connection to the proprietorship.'
+            ]
+          },
+          {
+            h: '04 Partnership, LLP or company',
+            p: ['A partnership or LLP may need its entity PAN, deed or incorporation documents, required authorisation, address and bank proof, and applicable KYC for partners, authorised signatories and beneficial owners. A company may need its Certificate of Incorporation, PAN, relevant constitutional documents, board or signatory authorisation, address and bank proof, and applicable KYC for directors, signatories and beneficial owners.']
+          },
+          {
+            h: '05 Verification methods',
+            p: ['Documents and verification methods must be those accepted by the relevant partner and applicable law. Aadhaar is not described as universally mandatory. Information may be validated against documents, authorised databases and verification providers and screened for risk, sanctions, politically exposed persons or inconsistencies.']
+          },
+          {
+            h: '06 Secure submission and retention',
+            p: ['KYC documents must be collected through a secure submission process and must never be published on public pages. Access, sharing and retention are limited to verification, service delivery, fraud prevention, audit, disputes and lawful obligations as described in the Privacy Policy.']
+          },
+          {
+            h: '07 Review target',
+            p: ['The proposed review target is 2\u20133 business days after complete and accurate documents are received. Additional checks, higher-risk review or partner verification may take longer. This is a review target, not a guarantee of approval or activation.']
+          },
+          {
+            h: '08 Ongoing review',
+            p: ['Merchants must promptly disclose material changes to ownership, authorised users, addresses, products, websites, licences or transaction profile. BankU PG or the relevant partner may request updated information or restrict service where information is incomplete, inconsistent, outdated or presents material risk.']
+          }
+        ]
+      },
+      'grievance': {
+        pageTitle: 'Grievance Redressal \u00b7 Indian',
+        title: 'Grievance Redressal Policy',
+        subtitle: 'How customers and merchants can raise, track and escalate a service or privacy complaint.',
+        effective: 'Effective: 26 October 2026',
+        sections: [
+          {
+            h: '01 Initial complaint',
+            p: ['Send the initial complaint to compliance@bankupg.com. Include your registered business or contact email, transaction reference, date, amount, description of the issue, the resolution sought and relevant non-sensitive evidence.']
+          },
+          {
+            h: '02 Protect your credentials',
+            p: ['Never provide an OTP, PIN, CVV, password, secret key or full account credential in a complaint. Redact unrelated personal or financial details from attachments.']
+          },
+          {
+            h: '03 Acknowledgement and review',
+            p: ['BankU PG will maintain or communicate a complaint reference and provide progress, required information and the outcome. Timelines depend on complexity, third-party evidence and any mandatory rule. No guaranteed acknowledgement or resolution time is published until an achievable operational SLA is confirmed.']
+          },
+          {
+            h: '04 Escalation',
+            p: ['If the initial response does not resolve the issue, reply with the complaint reference and escalate to Neha Gupta at neha@bankupg.com. Postal correspondence may be sent to BankU Private Limited, Laxmi Garden, New Bhagat Singh Market, Najafgarh Extension, Masudabad, Najafgarh, New Delhi, 110043.']
+          },
+          {
+            h: '05 Partner responsibility',
+            p: ['Where a complaint falls within a bank or processing partner\u2019s responsibility, BankU PG will explain the relevant escalation route and coordinate as appropriate. A partner\u2019s complaint forum and regulatory status must be described accurately for the service involved.']
+          },
+          {
+            h: '06 Rights and records',
+            p: ['Internal handling does not restrict statutory rights, consumer remedies or access to an applicable bank, payment-system, regulator or external grievance forum. Complaint records, evidence, communications and outcomes may be retained for operational, audit, dispute and lawful purposes under the Privacy Policy.']
+          }
+        ]
+      }
+    };
+
+    function resolveLegalKey() {
+      var params = new URLSearchParams(window.location.search);
+      var doc = params.get('doc');
+      if (!doc) {
+        var pathMatch = window.location.pathname.match(/\/legal\/([^/?#]+)/i);
+        if (pathMatch && pathMatch[1]) doc = pathMatch[1];
+      }
+      if (doc === 'restricted') doc = 'restricted-businesses';
+      if (!doc || !LEGAL_DOCS[doc]) doc = 'terms';
+      return doc;
+    }
+
+    function renderLegalDoc(key) {
+      var doc = LEGAL_DOCS[key] || LEGAL_DOCS.terms;
+      document.title = doc.pageTitle;
+      var titleEl = legalRoot.querySelector('[data-legal-title]');
+      var subEl = legalRoot.querySelector('[data-legal-subtitle]');
+      var effEl = legalRoot.querySelector('[data-legal-effective]');
+      var secEl = legalRoot.querySelector('[data-legal-sections]');
+
+      if (titleEl) titleEl.textContent = doc.title;
+      if (subEl) subEl.textContent = doc.subtitle;
+      if (effEl) effEl.textContent = doc.effective;
+
+      if (secEl) {
+        secEl.innerHTML = doc.sections.map(function (s) {
+          var html = '<section class="legal-section-block"><h2>' + s.h + '</h2>';
+          if (s.p) {
+            s.p.forEach(function (para) { html += '<p>' + para + '</p>'; });
+          }
+          if (s.ul) {
+            html += '<ul>' + s.ul.map(function (li) { return '<li>' + li + '</li>'; }).join('') + '</ul>';
+          }
+          if (s.callout) {
+            html += '<div class="callout-box"><strong>' + s.callout.title + '</strong><p>' + s.callout.text + '</p></div>';
+          }
+          html += '</section>';
+          return html;
+        }).join('');
+      }
+
+      legalRoot.querySelectorAll('[data-legal-link]').forEach(function (link) {
+        link.classList.toggle('is-active', link.getAttribute('data-legal-link') === key);
+      });
+    }
+
+    renderLegalDoc(resolveLegalKey());
+
+    legalRoot.querySelectorAll('[data-legal-link]').forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        e.preventDefault();
+        var key = link.getAttribute('data-legal-link');
+        if (window.history && window.history.pushState) {
+          window.history.pushState(null, '', '/legal/' + key);
+        }
+        renderLegalDoc(key);
+        window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+      });
+    });
+
+    window.addEventListener('popstate', function () {
+      renderLegalDoc(resolveLegalKey());
+    });
   }
 })();

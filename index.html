@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Indian · Payments built for growing businesses</title>
   <meta name="description" content="Indian payment solutions for collections, payouts, reconciliation and developer-ready payment APIs in one secure business workspace.">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261204g">
+  <link rel="icon" type="image/png" href="assets/img/banku-icon.png">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261205a">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -25,9 +26,14 @@
       <div class="header-actions">
         <a class="header-signin" href="signin.html">Sign in</a>
         <a class="btn btn-primary" href="onboarding.html">SignUP &#8599;</a>
+        <button type="button" class="menu-toggle" data-public-menu aria-expanded="false" aria-controls="public-navigation" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
       </div>
-
-      <button type="button" class="menu-toggle" data-public-menu aria-expanded="false" aria-controls="public-navigation">Menu</button>
 
       <nav id="public-navigation" class="mobile-menu" aria-label="Mobile navigation">
         <a href="#platform">Products</a>
@@ -60,19 +66,27 @@
 
           <div class="hero-pills">
             <a class="hero-pill" href="#platform">
-              <span class="pill-icon-tile" aria-hidden="true">&#8962;</span>
+              <span class="pill-icon-tile" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18M5 10v8M9 10v8M15 10v8M19 10v8M2 20h20M12 3l9 5H3l9-5z"/></svg>
+              </span>
               <span>Collections</span>
             </a>
             <a class="hero-pill" href="#platform">
-              <span class="pill-icon-tile" aria-hidden="true">&#9635;</span>
+              <span class="pill-icon-tile" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M16 13h6"/><circle cx="17" cy="13" r="1"/></svg>
+              </span>
               <span>Payouts</span>
             </a>
             <a class="hero-pill" href="#platform">
-              <span class="pill-icon-tile" aria-hidden="true">&#9636;</span>
+              <span class="pill-icon-tile" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+              </span>
               <span>Reconciliation</span>
             </a>
             <a class="hero-pill" href="#developers">
-              <span class="pill-icon-tile" aria-hidden="true">&lt;/&gt;</span>
+              <span class="pill-icon-tile" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              </span>
               <span>APIs</span>
             </a>
           </div>
@@ -99,7 +113,7 @@
                 <div class="demo-screen is-active" data-demo-screen="A">
                   <div class="demo-header">
                     <div style="display:flex;align-items:center;gap:8px;">
-                      <span style="width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,#7f1d1d,#f47721);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;">B</span>
+                      <img src="assets/img/banku-icon.png" alt="" style="width:22px;height:22px;border-radius:6px;object-fit:contain;">
                       <div>
                         <span class="demo-brand-tag" style="display:block;line-height:1;">BANKU CHECKOUT</span>
                         <span class="demo-header-sub">Complete your payment</span>
@@ -111,7 +125,7 @@
                   <div class="demo-order">Order #NP-10482</div>
                   <div class="demo-amount-box">
                     <div class="demo-label">AMOUNT</div>
-                    <div class="demo-amount">&#8377;1,250.00</div>
+                    <div class="demo-amount">&#8377;1,250<span class="demo-amount-cents">.00</span></div>
                     <div class="demo-illustrative">Illustrative payment &#183; No money will move</div>
                   </div>
                   <button type="button" class="demo-paywith-btn" data-demo-action="open-sheet">
@@ -210,41 +224,22 @@
           <div class="marquee-track" data-marquee-track>
             <div class="method-chip"><span style="color:#1d4ed8;font-style:italic;font-weight:800;">VISA</span></div>
             <div class="method-chip"><span class="chip-icon" aria-hidden="true">&#9635;</span><span>Cards</span></div>
-            <div class="method-chip"><span class="chip-icon" style="background:#e0f2fe;color:#0284c7;" aria-hidden="true">&#9679;</span><span>Paytm</span></div>
+            <div class="method-chip"><img class="method-brand-logo" src="assets/img/upi/paytm.png" alt="Paytm"><span>Paytm</span></div>
             <div class="method-chip"><span style="color:#1e3a8a;font-style:italic;font-weight:800;">RuPay</span></div>
             <div class="method-chip"><span class="chip-icon" aria-hidden="true">&#9096;</span><span>UPI Intent</span></div>
-            <div class="method-chip"><span class="chip-icon" style="background:#1e293b;color:#fff;" aria-hidden="true">a</span><span>Amazon Pay</span></div>
+            <div class="method-chip"><img class="method-brand-logo" src="assets/img/upi/amazon-pay.png" alt="Amazon Pay"><span>Amazon Pay</span></div>
             <div class="method-chip"><span class="chip-icon" aria-hidden="true">&#9636;</span><span>Wallets</span></div>
-            <div class="method-chip"><span class="chip-icon" style="background:#ecfdf5;color:#047857;" aria-hidden="true">B</span><span>BHIM</span></div>
-            <div class="method-chip"><span class="chip-icon" aria-hidden="true">&#8962;</span><span>Net Banking</span></div>
-          </div>
-        </div>
-
-        <div class="marquee-row marquee-row--slow">
-          <div class="marquee-track" data-marquee-track>
-            <div class="method-chip"><span class="chip-icon" aria-hidden="true">&#9636;</span><span>Wallets</span></div>
-            <div class="method-chip"><span class="chip-icon" style="background:#ecfdf5;color:#047857;" aria-hidden="true">B</span><span>BHIM</span></div>
+            <div class="method-chip"><img class="method-brand-logo" src="assets/img/upi/bhim.png" alt="BHIM"><span>BHIM</span></div>
             <div class="method-chip"><span class="chip-icon" aria-hidden="true">&#8962;</span><span>Net Banking</span></div>
             <div class="method-chip"><span style="display:inline-flex;align-items:center;" aria-hidden="true"><span style="width:12px;height:12px;border-radius:50%;background:#ef4444;display:inline-block;"></span><span style="width:12px;height:12px;border-radius:50%;background:#f59e0b;display:inline-block;margin-left:-5px;opacity:0.9;"></span></span><span>Mastercard</span></div>
             <div class="method-chip"><span class="chip-icon" aria-hidden="true">&#8599;</span><span>Payment Links</span></div>
             <div class="method-chip"><span class="chip-icon" aria-hidden="true">&#9678;</span><span>Smart Collect</span></div>
-            <div class="method-chip"><span style="color:#1d4ed8;font-style:italic;font-weight:800;">VISA</span></div>
-            <div class="method-chip"><span class="chip-icon" aria-hidden="true">&#9635;</span><span>Cards</span></div>
-            <div class="method-chip"><span class="chip-icon" style="background:#e0f2fe;color:#0284c7;" aria-hidden="true">&#9679;</span><span>Paytm</span></div>
-          </div>
-        </div>
-
-        <div class="marquee-row marquee-row--medium">
-          <div class="marquee-track" data-marquee-track>
-            <div class="method-chip"><span class="chip-icon" style="background:#5b21b6;color:#fff;" aria-hidden="true">&#2346;</span><span>PhonePe</span></div>
+            <div class="method-chip"><img class="method-brand-logo" src="assets/img/upi/phonepe.png" alt="PhonePe"><span>PhonePe</span></div>
             <div class="method-chip"><span class="chip-icon" aria-hidden="true">&#9673;</span><span>Pay Later</span></div>
             <div class="method-chip"><span class="chip-icon" aria-hidden="true">&#9650;</span><span>Bharat UPI</span></div>
             <div class="method-chip"><span class="chip-icon" aria-hidden="true">&#9638;</span><span>EMIs</span></div>
             <div class="method-chip"><span class="chip-icon" aria-hidden="true">&#8644;</span><span>Payouts</span></div>
             <div class="method-chip"><span class="chip-icon" aria-hidden="true">&#10003;</span><span>Reconciliation</span></div>
-            <div class="method-chip"><span class="chip-icon" aria-hidden="true">&#9096;</span><span>UPI Intent</span></div>
-            <div class="method-chip"><span class="chip-icon" style="background:#1e293b;color:#fff;" aria-hidden="true">a</span><span>Amazon Pay</span></div>
-            <div class="method-chip"><span style="color:#1e3a8a;font-style:italic;font-weight:800;">RuPay</span></div>
           </div>
         </div>
       </div>
@@ -253,7 +248,7 @@
     <section id="platform" class="toolkit-section">
       <div class="container">
         <div class="toolkit-header">
-          <span class="eyebrow">THE TOOLKIT &#8599;</span>
+          <span class="eyebrow">THE TOOLKIT</span>
           <h2 class="toolkit-title">
             <span class="toolkit-title-mauve">Connected capabilities.</span>
             Considered from every angle.
@@ -445,10 +440,10 @@
           <ul class="footer-col-list">
             <li><a href="merchant-onboarding.html">Onboarding guide</a></li>
             <li><a href="#developers">Integration overview</a></li>
-            <li><a href="legal.html?doc=kyc-aml">KYC &amp; AML</a></li>
-            <li><a href="legal.html?doc=refunds">Refund &amp; cancellation</a></li>
-            <li><a href="legal.html?doc=restricted">Restricted businesses</a></li>
-            <li><a href="legal.html?doc=grievance">Grievance redressal</a></li>
+            <li><a href="/legal/kyc-aml">KYC &amp; AML</a></li>
+            <li><a href="/legal/refunds">Refund &amp; cancellation</a></li>
+            <li><a href="/legal/restricted-businesses">Restricted businesses</a></li>
+            <li><a href="/legal/grievance">Grievance redressal</a></li>
           </ul>
         </div>
       </div>
@@ -480,6 +475,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/app.js?v=20261204b"></script>
+  <script src="assets/js/app.js?v=20261205a"></script>
 </body>
 </html>
